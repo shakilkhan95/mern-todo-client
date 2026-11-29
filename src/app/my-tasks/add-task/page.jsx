@@ -1,5 +1,6 @@
 "use client";
 import { authClient } from "@/lib/auth-client";
+import { addTodo } from "@/lib/db";
 import { Check } from "@gravity-ui/icons";
 import {
   Button,
@@ -19,7 +20,7 @@ const AddTaskPage = () => {
   const {data:session} = authClient.useSession();
   const user = session?.user;
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     const todo = Object.fromEntries(formData);
@@ -55,6 +56,7 @@ const AddTaskPage = () => {
     todo.userId = user?.id;
     todo.userName = user?.name;
 
+    addTodo(todo);
   };
 
   return (
