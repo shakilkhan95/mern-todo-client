@@ -13,7 +13,6 @@ import {
   Select,
 } from "@heroui/react";
 import { useState } from "react";
-import { MdPending } from "react-icons/md";
 
 const AddTaskPage = () => {
   const [priority, setPriority] = useState(null);

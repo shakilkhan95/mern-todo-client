@@ -1,8 +1,8 @@
-// export const getTodos = async () => {
-//     const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/todos`);
-//     const todos = res.json();
-//     return todos;
-// }
+export const getUserTodos = async (userId) => {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/todos/${userId}`);
+    const todos = await res.json();
+    return todos;
+}
 
 export const addTodo = async (todo) => {
     const response = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/todos`, {
