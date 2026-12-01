@@ -28,7 +28,6 @@ const SignUpPage = () => {
       password,
       image,
     });
-    console.log("Sign up response:", { data, error });
     if (error) {
       toast.error(error.statusText || "Sign up failed. Please try again.");
     } else {

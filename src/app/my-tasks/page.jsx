@@ -33,19 +33,19 @@ const MyTasksPage = () => {
     fetchTodos();
   }, [userId]);
 
-  if (isPending || loading) {
-    return (
-      <div className="h-screen flex flex-col items-center justify-center">
-        <Spinner size="xl" />
-        <span className="text-xs text-muted">Tasks Loading</span>
-      </div>
+  if (isPending || todos.length === 0) {
+    return (<EmptyTasks />
+      
     );
   }
 
   return (
     <div className="p-10">
-      {todos.length === 0 ? (
-        <EmptyTasks />
+      {loading ? (<div className="h-screen flex flex-col items-center justify-center">
+        <Spinner size="xl" />
+        <span className="text-xs text-muted">Tasks Loading</span>
+      </div>
+        
       ) : (
         <div className="grid grid-cols-3 gap-5">
           {todos.map((todo) => (
