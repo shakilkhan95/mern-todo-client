@@ -1,5 +1,6 @@
 "use client";
 import { Archive, Circle, Pencil, Pin, Tag } from "@gravity-ui/icons";
+import Link from "next/link";
 import { BiCheckCircle } from "react-icons/bi";
 import { BsTrash2 } from "react-icons/bs";
 import { FaCalendarDays } from "react-icons/fa6";
@@ -33,13 +34,13 @@ const formatDate = (date) => {
   });
 };
 
-export default function TodoCard({todo}) {
-    console.log(todo)
+const onEdit = (id) => {};
+
+export default function TodoCard({ todo }) {
   const StatusIcon = statusIcons[todo.status] || Circle;
 
   return (
     <article className="group relative flex flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-
       {/* Header */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
@@ -62,18 +63,13 @@ export default function TodoCard({todo}) {
         </div>
 
         {todo.isPinned && (
-          <Pin
-            size={18}
-            className="shrink-0 rotate-45 text-blue-600"
-          />
+          <Pin size={18} className="shrink-0 rotate-45 text-blue-600" />
         )}
       </div>
 
       {/* Content */}
       <div className="space-y-2">
-        <h3 className="text-lg font-bold text-gray-900">
-          {todo.title}
-        </h3>
+        <h3 className="text-lg font-bold text-gray-900">{todo.title}</h3>
 
         <p className="line-clamp-2 text-sm leading-6 text-gray-500">
           {todo.description || "No description available."}
@@ -111,14 +107,14 @@ export default function TodoCard({todo}) {
               <Archive size={16} />
             </span>
           )}
-
-          <button
-            onClick={() => onEdit?.(todo)}
-            aria-label="Edit todo"
-            className="rounded-lg p-2 text-gray-500 transition hover:bg-blue-50 hover:text-blue-600"
-          >
-            <Pencil size={16} />
-          </button>
+          <Link href={`/my-tasks/edit-task/${todo._id}`}>
+            <button
+              aria-label="Edit todo"
+              className="rounded-lg p-2 text-gray-500 transition hover:bg-blue-50 hover:text-blue-600"
+            >
+              <Pencil size={16} />
+            </button>
+          </Link>
 
           <button
             onClick={() => onDelete?.(todo._id)}
