@@ -4,6 +4,12 @@ export const getUserTodos = async (userId) => {
     return todos;
 }
 
+export const getTodoById = async (userId, taskId) => {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/todos/${userId}/${taskId}`);
+    const todo = await res.json();
+    return todo;
+}
+
 export const addTodo = async (todo) => {
     const response = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/todos`, {
         method: "POST",

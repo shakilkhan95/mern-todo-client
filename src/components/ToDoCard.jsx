@@ -107,7 +107,7 @@ export default function TodoCard({ todo }) {
               <Archive size={16} />
             </span>
           )}
-          <Link href={`/my-tasks/edit-task/${todo._id}`}>
+          <Link href={`/my-tasks/edit-task/${todo.userId}/${todo._id}`}>
             <button
               aria-label="Edit todo"
               className="rounded-lg p-2 text-gray-500 transition hover:bg-blue-50 hover:text-blue-600"
