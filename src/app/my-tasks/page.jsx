@@ -1,5 +1,6 @@
 "use client";
 import EmptyTasks from "@/components/EmptyTaskPage";
+import Fallback from "@/components/Fallback";
 import TodoCard from "@/components/ToDoCard";
 import { authClient } from "@/lib/auth-client";
 import { getUserTodos } from "@/lib/db";
@@ -42,10 +43,7 @@ const MyTasksPage = () => {
   return (
     <div className="p-10">
       {loading ? (
-        <div className="h-screen flex flex-col items-center justify-center">
-          <Spinner size="xl" />
-          <span className="text-xs text-muted">Tasks Loading</span>
-        </div>
+        <Fallback/>
       ) : (
         <div>
           <div className="flex justify-between items-center">
