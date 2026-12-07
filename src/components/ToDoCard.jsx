@@ -5,6 +5,7 @@ import { BiCheckCircle } from "react-icons/bi";
 import { BsTrash2 } from "react-icons/bs";
 import { FaCalendarDays } from "react-icons/fa6";
 import { LuClock3 } from "react-icons/lu";
+import DeleteTaskButton from "./DeleteTaskButton";
 
 const statusStyles = {
   pending: "bg-amber-50 text-amber-700",
@@ -35,6 +36,8 @@ const formatDate = (date) => {
 };
 
 const onEdit = (id) => {};
+const onDelete = (id) => {};
+
 
 export default function TodoCard({ todo }) {
   const StatusIcon = statusIcons[todo.status] || Circle;
@@ -116,13 +119,8 @@ export default function TodoCard({ todo }) {
             </button>
           </Link>
 
-          <button
-            onClick={() => onDelete?.(todo._id)}
-            aria-label="Delete todo"
-            className="rounded-lg p-2 text-gray-500 transition hover:bg-red-50 hover:text-red-600"
-          >
-            <BsTrash2 size={16} />
-          </button>
+          
+          <DeleteTaskButton task={todo} onDelete={onDelete} />
         </div>
       </div>
     </article>
