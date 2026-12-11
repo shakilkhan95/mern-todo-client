@@ -35,7 +35,6 @@ const formatDate = (date) => {
   });
 };
 
-const onEdit = (id) => {};
 const onDelete = (id) => {};
 
 
